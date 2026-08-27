@@ -11,7 +11,7 @@ interface LoginPageProps {
 export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const { currentRole, setCurrentRole, language, setLanguage, t, userCredentials } = useMandal();
   const [email, setEmail] = useState('pratik.bamne@parvatiganesh.org');
-  const [password, setPassword] = useState('admin@pratik2026');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [selectedRole, setSelectedRole] = useState<UserRole>('IT Admin');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -19,7 +19,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Strictly allowed login profiles: Pratik Bamne (IT Admin) & Prathamesh Bamne (Treasurer)
-  const roles: Array<{ role: UserRole; titleMr: string; titleEn: string; desc: string; badge: string; defaultEmail: string; defaultPass: string }> = [
+  const roles: Array<{ role: UserRole; titleMr: string; titleEn: string; desc: string; badge: string; defaultEmail: string }> = [
     { 
       role: 'IT Admin', 
       titleMr: 'आयटी प्रशासक व सिस्टीम हेड (प्रतिक बामणे)', 
@@ -27,7 +27,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       desc: language === 'mr' ? 'सर्व पासवर्ड, वापरकर्ता व सुरक्षा नियंत्रण' : 'All Passwords & System Security Managed by Pratik Bamne', 
       badge: 'IT Master', 
       defaultEmail: 'pratik.bamne@parvatiganesh.org', 
-      defaultPass: 'admin@pratik2026' 
     },
     { 
       role: 'Treasurer', 
@@ -36,21 +35,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       desc: language === 'mr' ? 'आर्थिक हिशोब, जमा-खर्च व पावती व्यवस्थापन' : 'Financial Ledger, Cashbook & Accounts', 
       badge: 'Finance Lead', 
       defaultEmail: 'treasurer@parvatiganesh.org', 
-      defaultPass: 'treasurer#2026' 
     },
   ];
 
   const handleRoleSelect = (r: typeof roles[0]) => {
     setSelectedRole(r.role);
     setErrorMessage(null);
-    const foundUser = userCredentials.find(u => u.role === r.role || u.email.toLowerCase() === r.defaultEmail.toLowerCase());
-    if (foundUser) {
-      setEmail(foundUser.email);
-      setPassword(foundUser.password || r.defaultPass);
-    } else {
-      setEmail(r.defaultEmail);
-      setPassword(r.defaultPass);
-    }
+    setEmail(r.defaultEmail);
+    setPassword(''); // Strictly keep empty to prevent unauthorized one-click login
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -79,7 +71,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
       return;
     }
 
-    if (matchedUser && matchedUser.password && matchedUser.password !== enteredPass) {
+    if (!enteredPass) {
+      setIsSubmitting(false);
+      setErrorMessage(
+        language === 'mr'
+          ? 'कृपया पासवर्ड प्रविष्ट करा.'
+          : 'Please enter your password.'
+      );
+      return;
+    }
+
+    if (!matchedUser || (matchedUser.password && matchedUser.password !== enteredPass)) {
       setIsSubmitting(false);
       setErrorMessage(
         language === 'mr'
