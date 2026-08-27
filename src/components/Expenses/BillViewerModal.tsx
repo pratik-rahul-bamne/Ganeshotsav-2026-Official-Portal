@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useMandal } from '../../context/MandalContext';
-import { X, FileText, ShieldCheck, Download, Printer } from 'lucide-react';
+import { X, FileText, ShieldCheck, Download, Printer, Share2 } from 'lucide-react';
 
 export const BillViewerModal: React.FC = () => {
   const { viewingBillUrl, setViewingBillUrl, language } = useMandal();
@@ -96,24 +96,71 @@ export const BillViewerModal: React.FC = () => {
 
           <div className="flex items-center gap-2">
             {viewingBillUrl.url && (
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-stone-300 transition-colors font-devanagari"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>{language === 'mr' ? 'प्रिंट' : 'Print'}</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const link = document.createElement('a');
+                    link.href = viewingBillUrl.url;
+                    link.download = `PGM-Bill-${viewingBillUrl.title || 'receipt'}.jpg`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  }}
+                  className="flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs px-3.5 py-2.5 rounded-xl border border-amber-300 transition-colors font-devanagari"
+                  title="Download Bill Image"
+                >
+                  <Download className="w-3.5 h-3.5 text-amber-700" />
+                  <span>{language === 'mr' ? 'इमेज डाउनलोड' : 'Download Image'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const text = `*पार्वती गणेश मंडळ, विटा* 🙏\n*खर्च बिल पुरावा:* ${viewingBillUrl.title}\nपत्ता: विटा. ता. खानापूर, जि. सांगली.`;
+                    try {
+                      const res = await fetch(viewingBillUrl.url);
+                      const blob = await res.blob();
+                      const file = new File([blob], `PGM-Bill.jpg`, { type: blob.type || 'image/jpeg' });
+                      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                          title: viewingBillUrl.title,
+                          text: text,
+                          files: [file]
+                        });
+                        return;
+                      }
+                    } catch (e) {
+                      console.warn('Bill share fallback', e);
+                    }
+                    window.open(`https://wa.me/?text=${encodeURIComponent(text + '\n' + window.location.origin)}`, '_blank');
+                  }}
+                  className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-md transition-all font-devanagari"
+                  title="Share Bill on WhatsApp"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>{language === 'mr' ? 'WhatsApp वर पाठवा' : 'WhatsApp'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="flex items-center gap-1.5 bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-xs px-3.5 py-2.5 rounded-xl border border-stone-300 transition-colors font-devanagari"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>{language === 'mr' ? 'प्रिंट' : 'Print'}</span>
+                </button>
+              </>
             )}
 
             {/* Bottom Explicit Close Button */}
             <button
               type="button"
               onClick={handleClose}
-              className="flex items-center gap-1.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-orange-600/20 transition-all font-devanagari"
+              className="flex items-center gap-1.5 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md shadow-orange-600/20 transition-all font-devanagari"
             >
               <X className="w-4 h-4" />
-              <span>{language === 'mr' ? 'बिल बंद करा (Close)' : 'Close Bill'}</span>
+              <span>{language === 'mr' ? 'बंद करा (Close)' : 'Close'}</span>
             </button>
           </div>
         </div>

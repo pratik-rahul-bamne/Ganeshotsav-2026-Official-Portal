@@ -3,7 +3,7 @@ export type Language = 'en' | 'mr';
 export const translations = {
   en: {
     mandalTitle: "PARVATI GANESH MANDAL",
-    mandalSubtitle: "VITA • SANGLI",
+    mandalSubtitle: "Vita. Tal. Khanapur, Dist. Sangli.",
     systemTagline: "Digital Financial & Management System",
     ganeshotsavYear: "GANESHOTSAV 2026",
     
@@ -99,7 +99,7 @@ export const translations = {
   },
   mr: {
     mandalTitle: "पार्वती गणेश मंडळ",
-    mandalSubtitle: "विटा • सांगली",
+    mandalSubtitle: "विटा. ता. खानापूर, जि. सांगली.",
     systemTagline: "डिजिटल जमा-खर्च व व्यवस्थापन प्रणाली",
     ganeshotsavYear: "गणेशोत्सव २०२६",
     
