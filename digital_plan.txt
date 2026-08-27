@@ -1,0 +1,674 @@
+🟠 Your Mandal Management System
+Main objective
+
+Digitize the complete financial and operational management of the Mandal in one system.
+
+Instead of only:
+
+Donation → Receipt
+
+your system becomes:
+
+Donor → Donation → Receipt → Expense → Event → Member → Accounts → Reports
+
+1. Dashboard
+
+The first screen should immediately tell the Mandal committee what is happening.
+
+Financial overview
+Metric	Example
+Total Donations	₹4,85,000
+Total Expenses	₹2,14,500
+Balance	₹2,70,500
+Today's Collection	₹18,500
+Today's Expenses	₹7,200
+Other cards
+Total Donors
+Total Members
+Pending Payments
+Upcoming Events
+Outstanding Expenses
+Charts
+
+Donation vs Expense
+
+Monthly Donations
+
+Payment Method
+
+Cash       35%
+UPI        55%
+Bank       10%
+2. Donation Management
+
+This should be one of the main modules.
+
+Add Donation
+Donor Name
+Mobile Number
+Address
+Amount
+Payment Method
+Transaction ID
+Donation Purpose
+Collector
+Date
+Remarks
+
+Example:
+
+Donor:
+Rahul Patil
+
+
+Amount:
+₹5,001
+
+
+Payment:
+UPI
+
+
+Purpose:
+Ganesh Utsav 2026
+
+
+Collected By:
+Pratik
+3. Digital Receipt
+
+After saving the donation:
+
+Generate Receipt
+
+The receipt should contain:
+
+--------------------------------
+      PARVATI GANESH MANDAL
+             VITA
+
+
+        DONATION RECEIPT
+
+
+Receipt No: PGM-2026-00125
+
+
+Donor:
+Rahul Patil
+
+
+Amount:
+₹5,001
+
+
+Payment Mode:
+UPI
+
+
+Purpose:
+Ganesh Utsav 2026
+
+
+Date:
+17/08/2026
+
+
+      Thank You 🙏
+--------------------------------
+
+Add:
+
+QR verification
+
+The receipt gets a QR code.
+
+Scanning it shows:
+
+✓ Valid Receipt
+Receipt No: PGM-2026-00125
+Amount: ₹5,001
+Date: 17 Aug 2026
+
+4. WhatsApp Receipt
+
+After generating the receipt:
+
+Donation Saved
+      ↓
+Receipt Generated
+      ↓
+PDF Generated
+      ↓
+Send on WhatsApp
+
+The donor receives:
+
+Thank you for your valuable contribution to Parvati Ganesh Mandal 🙏
+Your donation receipt is attached.
+
+This would be extremely useful for your Mandal.
+
+5. Donor Management
+
+Don't just store donors inside receipts.
+
+Create a proper donor database.
+
+Donor profile
+Rahul Patil
+
+
+Mobile:
+98XXXXXXXX
+
+
+Total Donations:
+₹25,500
+
+
+Number of Donations:
+7
+
+
+Last Donation:
+₹5,001
+
+
+Donation History:
+--------------------
+₹1,001
+₹5,000
+₹2,500
+₹10,000
+₹5,001
+
+This gives the committee a complete history.
+
+6. Expense Management
+
+This is where I would make your system different from the reference.
+
+Your Mandal needs to track where the money is going.
+
+Add Expense
+Expense Category
+Description
+Amount
+Payment Method
+Vendor
+Bill Number
+Date
+Paid By
+Bill/Photo
+Remarks
+
+Categories:
+
+Decoration
+Sound System
+Lighting
+Stage
+Mandap
+Prasad
+Pooja Material
+Advertising
+Printing
+Cultural Programs
+Security
+Cleaning
+Transportation
+Miscellaneous
+
+Example:
+
+Category:
+Decoration
+
+
+Vendor:
+ABC Decoration
+
+
+Amount:
+₹35,000
+
+
+Payment:
+UPI
+
+
+Bill:
+DEC-025
+7. Expense Bill Upload
+
+Allow committee members to upload:
+
+Bill photo
+PDF invoice
+Payment screenshot
+
+So every expense has evidence.
+
+Expense
+   ↓
+₹35,000
+   ↓
+Decoration
+   ↓
+Vendor
+   ↓
+Bill Attached
+
+This makes the accounting much more transparent.
+
+8. Income vs Expense
+
+This should be one of the most important reports.
+
+Example:
+
+TOTAL INCOME
+
+
+Donations          ₹4,85,000
+Sponsorships       ₹75,000
+Other Income       ₹10,000
+----------------------------
+TOTAL              ₹5,70,000
+
+
+
+
+TOTAL EXPENSE
+
+
+Decoration         ₹1,20,000
+Sound              ₹45,000
+Prasad             ₹30,000
+Programs           ₹25,000
+Other              ₹40,000
+----------------------------
+TOTAL              ₹2,60,000
+
+
+
+
+REMAINING BALANCE
+
+
+₹3,10,000
+9. Member Management
+
+Your Mandal probably has committee members and volunteers.
+
+Create:
+
+Members
+Name
+Mobile
+Role
+Joining Date
+Status
+
+Roles:
+
+President
+Vice President
+Secretary
+Treasurer
+Member
+Volunteer
+10. Role-Based Access
+
+This is important.
+
+President
+
+Can see everything.
+
+Treasurer
+Donations
+Expenses
+Reports
+Receipts
+Secretary
+Members
+Events
+Announcements
+Volunteer
+Donation Entry
+Limited Dashboard
+Viewer
+Reports only
+11. Event Management
+
+Your Mandal isn't only about money.
+
+Add an Events module.
+
+For example:
+
+Ganesh Utsav 2026
+Event:
+Ganesh Pratishthapana
+
+
+Date:
+27 August 2026
+
+
+Time:
+10:00 AM
+
+
+Location:
+Mandal Chowk
+
+Other events:
+
+Ganesh Pratishthapana
+Aarti
+Cultural Program
+Blood Donation Camp
+Mahaprasad
+Visarjan
+12. Event Expense Budget
+
+This is a very useful feature.
+
+Before an event:
+
+Event Budget
+
+
+Decoration       ₹1,00,000
+Sound              ₹50,000
+Food               ₹40,000
+Lighting           ₹30,000
+--------------------------
+Budget             ₹2,20,000
+
+Then actual spending:
+
+Budget             ₹2,20,000
+Actual             ₹2,05,000
+
+
+Remaining           ₹15,000
+
+This gives the committee budget control.
+
+13. Sponsorship Management
+
+Add another important module.
+
+Example:
+
+Sponsor
+Business:
+XYZ Traders
+
+
+Sponsor:
+₹25,000
+
+
+Category:
+Main Sponsor
+
+
+Benefits:
+Banner + Announcement
+
+Track:
+
+Sponsor
+Amount
+Payment
+Agreement
+Benefits
+Status
+14. Collection Team
+
+If multiple people collect donations, track who collected what.
+
+Example:
+
+Pratik
+₹45,500
+
+
+Rahul
+₹32,000
+
+
+Amit
+₹28,500
+
+
+Sagar
+₹19,000
+
+This is extremely useful for reconciliation.
+
+At the end of the day:
+
+Expected Collection
+₹1,25,000
+
+
+Deposited
+₹1,25,000
+
+
+Difference
+₹0 ✓
+15. Daily Collection Closing
+
+I strongly recommend this feature.
+
+At the end of each day:
+
+Today's Collection
+
+
+Cash       ₹12,500
+UPI        ₹25,000
+Bank        ₹5,000
+------------------
+Total      ₹42,500
+
+Then:
+
+Close Day
+
+The system locks the day's financial record except for authorized users.
+
+16. Complete Financial Flow
+
+Your final system should work like this:
+
+                    MANDAL
+                       │
+          ┌────────────┼────────────┐
+          ↓            ↓            ↓
+       DONATIONS     EXPENSES     SPONSORS
+          │            │            │
+          ↓            ↓            ↓
+       RECEIPTS       BILLS       PAYMENTS
+          │            │            │
+          └────────────┼────────────┘
+                       ↓
+                  ACCOUNTING
+                       ↓
+                  REPORTS
+                       ↓
+                   DASHBOARD
+17. Database
+
+For your Mandal-only system, I recommend:
+
+PostgreSQL + Supabase
+
+You don't need an overly complicated database.
+
+Core tables:
+
+users
+members
+donors
+donations
+receipts
+expenses
+expense_categories
+vendors
+sponsors
+events
+event_expenses
+payments
+daily_closings
+audit_logs
+settings
+18. Recommended Tech Stack
+
+For your skills and future career, I'd build:
+
+Frontend
+
+React / Next.js
+
+Backend
+
+FastAPI
+
+Database
+
+Supabase PostgreSQL
+
+Storage
+
+Supabase Storage
+
+For:
+
+Bills
+Receipts
+Logos
+Documents
+PDF
+
+Python PDF generation.
+
+Authentication
+
+Supabase Auth.
+
+Deployment
+Frontend → Vercel
+Backend  → Render
+Database → Supabase
+19. Keep AI OUT of Version 1
+
+This is important.
+
+Since this is for your actual Mandal, don't make the first version unnecessarily complicated.
+
+Version 1
+
+Focus on:
+
+Reliable accounting + receipts + reports.
+
+Then later add AI.
+
+For example:
+
+"Where did we spend the most money this year?"
+
+AI:
+
+Decoration accounted for ₹1,20,000, representing 46% of total expenses.
+
+That's useful AI—not AI for decoration.
+
+20. Your MVP
+
+I would build only these 8 modules first:
+
+1. Login & Members
+2. Dashboard
+3. Donors
+4. Donations
+5. Digital Receipts
+6. Expenses
+7. Events
+8. Reports
+
+Then:
+
+Phase 2
+9. WhatsApp
+10. Sponsorships
+11. Collection Team
+12. Daily Closing
+13. Bill Upload
+14. QR Verification
+Phase 3
+15. Advanced Analytics
+16. Budget Management
+17. AI Insights
+18. Mobile/PWA
+21. The biggest advantage
+
+Because this is your own Mandal, don't guess the requirements.
+
+You can actually observe the workflow.
+
+For example, ask the treasurer:
+
+"How do you currently record donations?"
+
+"How do you track expenses?"
+
+"Who maintains the receipt book?"
+
+"How do you calculate the final balance?"
+
+"How do you verify cash collected by different members?"
+
+"What reports do you prepare after Ganeshotsav?"
+
+These answers should determine your software.
+
+That is how you turn this from a "college project" into a real deployed product used by an actual organization.
+My recommended final product
+
+Name: Parvati Ganesh Mandal Management System
+
+Main navigation
+Dashboard
+│
+├── Donations
+│   ├── Add Donation
+│   ├── All Donations
+│   └── Receipts
+│
+├── Donors
+│
+├── Expenses
+│   ├── Add Expense
+│   ├── All Expenses
+│   └── Categories
+│
+├── Events
+│
+├── Sponsors
+│
+├── Members
+│
+├── Daily Closing
+│
+├── Reports
+│
+└── Settings

@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FAF8F5] text-slate-900 font-sans antialiased selection:bg-orange-500 selection:text-white;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(255, 107, 0, 0.04) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(13, 59, 46, 0.03) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, rgba(217, 119, 6, 0.03) 0px, transparent 50%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Hide scrollbars for clean mobile touch navigation */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Light Modern SaaS Card Utilities */
+.glass-panel {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.02);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: #FFFFFF;
+  border-color: rgba(255, 107, 0, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(255, 107, 0, 0.1), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
+}
+
+/* Deep Maroon Navigation Container */
+.nav-deep-maroon {
+  background-color: #4A0817;
+  background-image: radial-gradient(at 100% 0%, rgba(255, 107, 0, 0.15) 0px, transparent 60%);
+}
+
+/* Glowing Accent Border */
+.glow-saffron {
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.2);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.2);
+}
+
+/* Custom Scrollbar for Desktop */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B00;
+}
+
+/* Print Specific Rules for Receipts */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt, #printable-receipt *, #printable-report, #printable-report * {
+    visibility: visible;
+  }
+  #printable-receipt, #printable-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
